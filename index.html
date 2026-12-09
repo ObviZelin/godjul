@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>God jul, ihr Lieben!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#14233b;--night2:#1d3253;--snow:#f4f7fa;--red:#d23c32;--gold:#f0c35a;--pine:#3f8a6e;
+--serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--snow);font-family:var(--sans);line-height:1.55;min-height:100vh;
+background-image:radial-gradient(ellipse at 50% -10%,#2b4a7a 0,transparent 60%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.band{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpolygon points='13,2 15,10 23,8 17,13 23,18 15,16 13,24 11,16 3,18 9,13 3,8 11,10' fill='%23f4f7fa'/%3E%3C/svg%3E") repeat-x center/26px 26px;border-block:3px solid var(--red);margin:0 -1.25rem;opacity:.9}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,15vw,5rem);line-height:1;margin:2rem 0 .5rem}
+h2{font-family:var(--serif);font-weight:400}
+.lead{font-size:1.1rem;color:#d6e0ee;margin:0 0 2rem}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Quiz */
+.quiz{background:var(--night2);border:1px solid #38527c;border-radius:18px;padding:1.4rem 1.25rem;margin-bottom:2.5rem}
+.quiz h2{font-size:1.5rem;margin:0 0 .4rem}
+.quiz p{margin:0 0 1rem;color:#d6e0ee}
+.quiz ol{margin:0;padding-left:1.4rem}
+.quiz li{margin-bottom:.7rem;padding-left:.3rem}
+.quiz li::marker{color:var(--gold);font-weight:600}
+
+/* Baum */
+.tree{display:block;width:min(20rem,80%);margin:0 auto -1.2rem;position:relative;z-index:1}
+.ground{background:var(--snow);border-radius:50% 50% 18px 18px/22px 22px 18px 18px;padding:2rem .5rem 1rem;position:relative;z-index:2}
+.gifts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.5rem .35rem;list-style:none;margin:0;padding:0}
+.gift{background:none;border:0;padding:.2rem;display:flex;flex-direction:column;align-items:center;width:4.9rem;color:#14233b;font-size:.8rem;font-weight:600;line-height:1.2}
+.gift svg{width:100%;height:auto;transition:transform .2s}
+.gift:hover svg{transform:translateY(-3px) rotate(-3deg)}
+.gift .lid{transition:transform .5s}
+.gift.open .lid{transform:translate(4px,-14px) rotate(14deg)}
+.hint{color:#14233b;text-align:center;font-size:.9rem;margin:.8rem 0 0}
+.finale{margin-top:2rem;text-align:center;font-family:var(--serif);font-size:1.25rem}
+.finale p{white-space:pre-line}
+
+/* Dialog */
+dialog{background:var(--night2);color:var(--snow);border:1px solid #4a628a;border-radius:18px;padding:1.5rem 1.25rem;width:min(30rem,calc(100% - 2rem));max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(8,14,26,.75)}
+dialog h2{font-size:1.5rem;margin:0 0 .6rem}
+dialog p{margin:0 0 1rem}
+.q{font-size:1.1rem}
+#msg{white-space:pre-line}
+.mphoto{border-radius:10px;overflow:hidden;aspect-ratio:4/3;margin-bottom:1rem;background:linear-gradient(135deg,#2b4a7a,#1d3253);display:grid;place-items:center;border:1px dashed #6f87ad}
+.mphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.mphoto .em{font-size:3.5rem}
+input{width:100%;font:inherit;font-size:1.2rem;letter-spacing:.08em;text-align:center;padding:.8rem;border-radius:12px;border:2px solid #4a628a;background:#10192b;color:var(--snow)}
+.err{color:#ff9a92;min-height:1.5rem;margin:.5rem 0 0!important}
+.row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:.8rem}
+.btn{background:var(--red);border:0;border-radius:999px;padding:.7rem 1.4rem;font-weight:600;color:#fff}
+.btn:hover{background:#e4493e}
+.btn.ghost{background:transparent;border:2px solid #4a628a}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+footer{text-align:center;color:#9fb2cf;margin-top:2.5rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+<div class="band" aria-hidden="true"></div>
+<h1>God jul, ihr Lieben!</h1>
+<p class="lead">Fünf Fragen, fünf Schlüsselwörter, fünf Erinnerungen. Löst das Quiz und öffnet damit die Geschenke unter dem Baum.</p>
+
+<section class="quiz" aria-labelledby="qt">
+  <h2 id="qt">Das Quiz</h2>
+  <p>Die Antwort auf jede Frage ist das Schlüsselwort für das Geschenk mit der gleichen Nummer.</p>
+  <ol id="qlist"></ol>
+</section>
+
+<svg class="tree" viewBox="0 0 300 300" role="img" aria-label="Geschmückter Weihnachtsbaum">
+  <polygon points="150,8 158,30 182,32 164,47 170,70 150,57 130,70 136,47 118,32 142,30" fill="#f0c35a"/>
+  <polygon points="150,45 215,130 85,130" fill="#2f6f58"/>
+  <polygon points="150,85 235,190 65,190" fill="#2a644f"/>
+  <polygon points="150,130 255,255 45,255" fill="#245a47"/>
+  <path d="M95,120 Q150,138 205,120 L215,130 L85,130Z M80,180 Q150,200 220,180 L235,190 L65,190Z M62,245 Q150,268 238,245 L255,255 L45,255Z" fill="#f4f7fa" opacity=".9"/>
+  <rect x="135" y="255" width="30" height="40" fill="#6b4630"/>
+  <g><circle cx="130" cy="105" r="6" fill="#d23c32"/><circle cx="170" cy="150" r="6" fill="#f0c35a"/><circle cx="115" cy="165" r="6" fill="#6aa3e0"/><circle cx="150" cy="215" r="7" fill="#d23c32"/><circle cx="95" cy="230" r="6" fill="#f0c35a"/><circle cx="205" cy="230" r="6" fill="#6aa3e0"/><circle cx="188" cy="178" r="5" fill="#d23c32"/></g>
+</svg>
+<div class="ground">
+  <ul class="gifts" id="gifts"></ul>
+  <p class="hint">Tippe auf ein Geschenk und gib das Schlüsselwort ein.</p>
+</div>
+<div class="finale" id="finale" hidden><p id="finaleText"></p></div>
+
+<div class="band" style="margin-top:2.5rem" aria-hidden="true"></div>
+<footer>God jul og godt nytt år!</footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt"></h2>
+  <div id="lock">
+    <p class="q" id="dq"></p>
+    <input id="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Schlüsselwort">
+    <p class="err" id="err" role="alert"></p>
+  </div>
+  <div id="open" hidden>
+    <div class="mphoto" id="mphoto"><span class="em" id="mem" aria-hidden="true"></span></div>
+    <p id="msg"></p>
+  </div>
+  <div class="row"><button class="btn ghost" id="close" type="button">Schließen</button><button class="btn" id="go" type="button">Öffnen</button></div>
+</dialog>
+
+<script>
+/* ===== HIER ANPASSEN =====
+   frage:   Quizfrage
+   antwort: Schlüsselwörter, die als richtig zählen (Groß-/Kleinschreibung, Umlaute und Leerzeichen sind egal)
+   titel/text: Erinnerung, die nach dem Öffnen erscheint. [Eckige Klammern] ersetzen.
+   foto:    Datei im Ordner "fotos" (lege dort die Bilder ab). Fehlt das Foto, erscheint stattdessen ein Platzhalter mit Symbol. */
+const GIFTS=[
+ {frage:"In welchem Verkehrsmittel haben wir nachts nach Bergen geschlafen?",antwort:["nachtzug","zug"],
+  color:"#d23c32",ribbon:"#f0c35a",emoji:"🚂",foto:"fotos/bergen.jpg",
+  titel:"Bergen",
+  text:`Unser erster gemeinsamer, großer Ausflug: Mit dem Nachtzug ging es nach Bergen, wir haben zusammen in einem Abteil geschlafen und danach ganz viel gesehen. Und wir haben dort Caros Geburtstag gefeiert.\n\n[Hier dein liebster Moment aus Bergen.]`},
+ {frage:"In welcher Sportsbar haben wir Dart gespielt?",antwort:["buddha","buddha sportsbar"],
+  color:"#3f8a6e",ribbon:"#f4f7fa",emoji:"🎯",foto:"fotos/bingo-dart.jpg",
+  titel:"Musikbingo und Dart",
+  text:`Ab und zu gab es Musikbingo im Chateau Neuf, und manchmal haben wir in der Buddha Sportsbar Dart gespielt. Eigentlich egal, wer gewonnen hat. Hauptsache zusammen.\n\n[Hier dein liebster Moment von diesen Abenden.]`},
+ {frage:"Welche Tiere haben wir in Björkliden gefüttert?",antwort:["rentiere","rentier"],
+  color:"#4a86c9",ribbon:"#f4f7fa",emoji:"🦌",foto:"fotos/sapmi.jpg",
+  titel:"Sápmi",
+  text:`Knapp eine Woche in Björkliden in Schweden: Husky-Safari, Rentiere füttern, Schlitten fahren, Nordlichter beobachten und abends gemeinsam in unseren Hütten chillen.\n\n[Hier dein liebster Moment aus Sápmi.]`},
+ {frage:"Welches süße Gebäck haben wir in Oslo bei unseren spontanen Treffen gegessen?",antwort:["zimtschnecken","zimtschnecke"],
+  color:"#f0c35a",ribbon:"#d23c32",emoji:"🥐",foto:"fotos/alltag.jpg",
+  titel:"Alltag in Oslo",
+  text:`Spontan abhängen, Zimtschnecken essen, einfach zusammen sein. Und zum 17. Mai, dem Nationalfeiertag, waren wir sogar noch einmal gemeinsam in Oslo.\n\n[Hier dein liebster Alltagsmoment.]`},
+ {frage:"Wessen Geburtstag haben wir dieses Jahr wieder gemeinsam gefeiert?",antwort:["caro"],
+  color:"#8a5fb8",ribbon:"#f0c35a",emoji:"🎂",foto:"fotos/caro.jpg",
+  titel:"Caros Geburtstag",
+  text:`Knapp zehn Monate, nachdem wir uns zuletzt alle persönlich gesehen hatten, waren wir bei Caros Geburtstag in diesem Jahr endlich wieder vereint.\n\n[Hier dein liebster Moment von diesem Wiedersehen.]`}
+];
+const FINALE=`Danke für diese Zeit mit euch.\n[Hier dein Abschlusssatz.]\nFrohe Weihnachten! ♥`;
+/* ===== ENDE ANPASSEN ===== */
+
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,"");
+let opened=[],cur=0;
+try{opened=JSON.parse(localStorage.getItem("godjul-opened")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("godjul-opened",JSON.stringify(opened))}catch(e){}}
+$("qlist").innerHTML=GIFTS.map(g=>`<li>${g.frage}</li>`).join("");
+const hs=[52,60,56,64,54];
+function art(g,h){return `<svg viewBox="0 0 64 72" aria-hidden="true"><rect x="6" y="${72-h+14}" width="52" height="${h-14}" rx="3" fill="${g.color}"/><rect x="29" y="${72-h+14}" width="6" height="${h-14}" fill="${g.ribbon}"/>
+<g class="lid"><rect x="3" y="${72-h}" width="58" height="16" rx="3" fill="${g.color}"/><rect x="29" y="${72-h}" width="6" height="16" fill="${g.ribbon}"/><circle cx="25" cy="${72-h-3}" r="6" fill="${g.ribbon}"/><circle cx="39" cy="${72-h-3}" r="6" fill="${g.ribbon}"/></g></svg>`}
+function render(){
+  $("gifts").innerHTML="";
+  GIFTS.forEach((g,i)=>{
+    const li=document.createElement("li"),b=document.createElement("button"),done=opened.includes(i);
+    b.className="gift"+(done?" open":"");b.type="button";
+    b.innerHTML=art(g,hs[i%hs.length])+`<span>Geschenk ${i+1}${done?" ✓":""}</span>`;
+    b.onclick=()=>openGift(i);li.appendChild(b);$("gifts").appendChild(li);
+  });
+  const all=opened.length>=GIFTS.length;$("finale").hidden=!all;if(all)$("finaleText").textContent=FINALE;
+}
+function showMsg(on){
+  const g=GIFTS[cur];$("lock").hidden=on;$("open").hidden=!on;$("go").hidden=on;
+  $("dt").textContent=on?g.titel:`Geschenk ${cur+1}`;
+  if(on){
+    $("msg").textContent=g.text;
+    const box=$("mphoto");box.innerHTML="";
+    const im=new Image();im.alt=g.titel;
+    im.onload=()=>{box.innerHTML="";box.style.border="0";box.appendChild(im)};
+    im.onerror=()=>{box.style.border="";box.innerHTML=`<span class="em" aria-hidden="true">${g.emoji}</span>`};
+    box.innerHTML=`<span class="em" aria-hidden="true">${g.emoji}</span>`;
+    im.src=g.foto;
+  }
+}
+function openGift(i){
+  cur=i;$("dq").textContent=GIFTS[i].frage;$("err").textContent="";$("code").value="";
+  const done=opened.includes(i);showMsg(done);$("dlg").showModal();if(!done)$("code").focus();
+}
+function tryCode(){
+  const g=GIFTS[cur],v=norm($("code").value);
+  if(v&&g.antwort.some(a=>norm(a)===v)){
+    if(!opened.includes(cur))opened.push(cur);save();render();showMsg(true);
+  }else{
+    $("err").textContent="Das ist es noch nicht. Versuch es nochmal!";
+    $("code").classList.remove("shake");void $("code").offsetWidth;$("code").classList.add("shake");
+  }
+}
+$("go").onclick=tryCode;
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryCode()});
+$("close").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+render();
+
+/* Schnee */
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("snow"),x=c.getContext("2d");let w,h,f=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight}size();addEventListener("resize",size);
+  for(let n=0;n<70;n++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+.8,v:Math.random()*.6+.3,d:Math.random()*6.28});
+  (function tick(){x.clearRect(0,0,w,h);x.fillStyle="rgba(244,247,250,.8)";
+    f.forEach(p=>{p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()});
+    requestAnimationFrame(tick)})();
+})();
+</script>
+</body>
+</html>
